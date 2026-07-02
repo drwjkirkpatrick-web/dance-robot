@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dance-robot"
+version = "0.1.0"
+description = "AI-powered 18DOF hexapod dance robot — learns African dances from YouTube, iteratively refines them, and curates a dance database. Runs on Raspberry Pi 5 (8GB) with Sense HAT (B), powered by onboard Hermes Agent with cloud LLM."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Walker Kirkpatrick", email = "drwjkirkpatrick@proton.me"},
+]
+keywords = ["hexapod", "robot", "dance", "ai", "raspberry-pi", "sense-hat", "hermes-agent", "african-dance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Human Machine Interfaces",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Education",
+]
+
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "loguru>=0.7",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# Hardware (Pi only — install with: pip install "dance-robot[pi]")
+pi = [
+    "lgpio>=0.2",
+    "sense-hat>=2.7",
+    "pyaudio>=0.2",
+    "librosa>=0.10",
+    "faster-whisper>=1.0",
+    "edge-tts>=6.1",
+    "aiohttp>=3.9",
+    "fastapi>=0.109",
+    "uvicorn[standard]>=0.27",
+    "mediapipe>=0.10",
+    "pygame>=2.5",
+]
+
+# Development
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "ruff>=0.3",
+]
+
+# All
+all = [
+    "dance-robot[pi,dev]",
+]
+
+[project.scripts]
+dance-robot = "dance_robot.main:main"
+
+[project.urls]
+Homepage = "https://github.com/drwjkirkpatrick-web/dance-robot"
+Repository = "https://github.com/drwjkirkpatrick-web/dance-robot"
+Issues = "https://github.com/drwjkirkpatrick-web/dance-robot/issues"
+
+[tool.setuptools.packages.find]
+include = ["dance_robot*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "pi: marks tests that require Pi hardware (deselect with '-m \"not pi\"')",
+    "integration: marks integration tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501", "B008", "B904"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
